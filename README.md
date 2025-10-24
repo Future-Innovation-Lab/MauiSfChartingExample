@@ -339,18 +339,6 @@ This sample targets:
 - [CommunityToolkit.Mvvm Docs](https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/)
 - [SQLite-net Documentation](https://github.com/praeclarum/sqlite-net)
 
-## 🐛 Known Issues
-
-### MVVMTK0045 Warnings
-- **Issue**: Build warnings about AOT compatibility with WinRT scenarios
-- **Impact**: Informational only, does not affect functionality
-- **Resolution**: For production apps targeting UWP/WinUI 3, use partial properties instead of `[ObservableProperty]` fields
-
-### .NET 9 Preview
-- **Issue**: Using preview version of .NET
-- **Impact**: May have breaking changes before final release
-- **Resolution**: Update to .NET 9 RTM when available
-
 ## 🤝 Contributing
 
 This is an educational sample project. Feel free to:
