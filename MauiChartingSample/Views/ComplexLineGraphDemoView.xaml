@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:MauiChartingSample.ViewModels"
+             xmlns:chart="clr-namespace:Syncfusion.Maui.Charts;assembly=Syncfusion.Maui.Charts"
+             x:Class="MauiChartingSample.Views.ComplexLineGraphDemoView"
+             x:DataType="viewmodel:ComplexLineGraphDemoViewModel"
+             Title="{Binding Title}">
+
+    <Grid Padding="20" RowDefinitions="Auto,Auto,*,Auto">
+        
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="5" Margin="0,0,0,15">
+            <Label Text="Advanced Sales Analytics Dashboard"
+                   Style="{StaticResource Headline}"
+                   HorizontalOptions="Center"/>
+            <Label Text="{Binding ChartSubtitle}"
+                   Style="{StaticResource SubHeadline}"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <!-- Time Range Controls -->
+        <Border Grid.Row="1" 
+                StrokeThickness="1"
+                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray500}}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}"
+                Padding="15"
+                Margin="0,0,0,15">
+            <Grid ColumnDefinitions="*,*,*,Auto" ColumnSpacing="10">
+                
+                <Button Grid.Column="0"
+                        Text="Daily"
+                        Command="{Binding SelectTimeRangeCommand}"
+                        CommandParameter="Daily"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+                        TextColor="White"
+                        Opacity="{Binding IsDailySelected, Converter={StaticResource BoolToOpacityConverter}}"/>
+
+                <Button Grid.Column="1"
+                        Text="Weekly"
+                        Command="{Binding SelectTimeRangeCommand}"
+                        CommandParameter="Weekly"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+                        TextColor="White"
+                        Opacity="{Binding IsWeeklySelected, Converter={StaticResource BoolToOpacityConverter}}"/>
+
+                <Button Grid.Column="2"
+                        Text="Monthly"
+                        Command="{Binding SelectTimeRangeCommand}"
+                        CommandParameter="Monthly"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+                        TextColor="White"
+                        Opacity="{Binding IsMonthlySelected, Converter={StaticResource BoolToOpacityConverter}}"/>
+
+                <Button Grid.Column="3"
+                        Text="🔄"
+                        Command="{Binding RefreshDataCommand}"
+                        WidthRequest="50"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource Secondary}}"
+                        TextColor="White"/>
+            </Grid>
+        </Border>
+
+        <!-- Chart Area -->
+        <Border Grid.Row="2" 
+                StrokeThickness="1"
+                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray500}}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}"
+                Padding="10">
+            <Grid>
+                <!-- Loading Indicator -->
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                 IsVisible="{Binding IsLoading}"
+                                 Color="{StaticResource Primary}"
+                                 WidthRequest="50"
+                                 HeightRequest="50"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"/>
+
+                <!-- Chart -->
+                <chart:SfCartesianChart IsVisible="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}">
+                    
+                    <chart:SfCartesianChart.Title>
+                        <Label Text="Multi-Product Sales Trends" 
+                               FontSize="18" 
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               Margin="0,5,0,10"/>
+                    </chart:SfCartesianChart.Title>
+
+                    <chart:SfCartesianChart.Legend>
+                        <chart:ChartLegend Placement="Top"/>
+                    </chart:SfCartesianChart.Legend>
+
+                    <chart:SfCartesianChart.XAxes>
+                        <chart:CategoryAxis ShowMajorGridLines="True">
+                            <chart:CategoryAxis.Title>
+                                <chart:ChartAxisTitle Text="Time Period"/>
+                            </chart:CategoryAxis.Title>
+                        </chart:CategoryAxis>
+                    </chart:SfCartesianChart.XAxes>
+
+                    <chart:SfCartesianChart.YAxes>
+                        <chart:NumericalAxis ShowMajorGridLines="True">
+                            <chart:NumericalAxis.Title>
+                                <chart:ChartAxisTitle Text="Sales Volume"/>
+                            </chart:NumericalAxis.Title>
+                        </chart:NumericalAxis>
+                    </chart:SfCartesianChart.YAxes>
+
+                    <!-- Product A Series -->
+                    <chart:LineSeries ItemsSource="{Binding ProductAData}"
+                                      XBindingPath="Label"
+                                      YBindingPath="Value"
+                                      Label="Product A"
+                                      ShowMarkers="True"
+                                      StrokeWidth="3"
+                                      EnableAnimation="True">
+                        <chart:LineSeries.MarkerSettings>
+                            <chart:ChartMarkerSettings Type="Circle" 
+                                                       Width="6" 
+                                                       Height="6"/>
+                        </chart:LineSeries.MarkerSettings>
+                    </chart:LineSeries>
+
+                    <!-- Product B Series -->
+                    <chart:LineSeries ItemsSource="{Binding ProductBData}"
+                                      XBindingPath="Label"
+                                      YBindingPath="Value"
+                                      Label="Product B"
+                                      ShowMarkers="True"
+                                      StrokeWidth="3"
+                                      EnableAnimation="True">
+                        <chart:LineSeries.MarkerSettings>
+                            <chart:ChartMarkerSettings Type="Diamond" 
+                                                       Width="6" 
+                                                       Height="6"/>
+                        </chart:LineSeries.MarkerSettings>
+                    </chart:LineSeries>
+
+                    <!-- Product C Series -->
+                    <chart:LineSeries ItemsSource="{Binding ProductCData}"
+                                      XBindingPath="Label"
+                                      YBindingPath="Value"
+                                      Label="Product C"
+                                      ShowMarkers="True"
+                                      StrokeWidth="3"
+                                      EnableAnimation="True">
+                        <chart:LineSeries.MarkerSettings>
+                            <chart:ChartMarkerSettings Type="Triangle" 
+                                                       Width="6" 
+                                                       Height="6"/>
+                        </chart:LineSeries.MarkerSettings>
+                    </chart:LineSeries>
+
+                    <!-- Product D Series -->
+                    <chart:LineSeries ItemsSource="{Binding ProductDData}"
+                                      XBindingPath="Label"
+                                      YBindingPath="Value"
+                                      Label="Product D"
+                                      ShowMarkers="True"
+                                      StrokeWidth="3"
+                                      EnableAnimation="True">
+                        <chart:LineSeries.MarkerSettings>
+                            <chart:ChartMarkerSettings Type="Pentagon" 
+                                                       Width="6" 
+                                                       Height="6"/>
+                        </chart:LineSeries.MarkerSettings>
+                    </chart:LineSeries>
+                    
+                </chart:SfCartesianChart>
+            </Grid>
+        </Border>
+
+        <!-- Info Panel -->
+        <Border Grid.Row="3" 
+                StrokeThickness="1"
+                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray500}}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}"
+                Padding="10"
+                Margin="0,15,0,0">
+            <Label Text="💡 Select a time range to view different data granularities. Use the refresh button to reload data."
+                   FontSize="12"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+        </Border>
+
+    </Grid>
+</ContentPage>

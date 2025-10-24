@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiChartingSample.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:MauiChartingSample.Views"
+    Title="MauiChartingSample">
+
+    <ShellContent
+        Title="Advanced Analytics"
+        ContentTemplate="{DataTemplate views:ComplexLineGraphDemoView}"
+        Route="ComplexLineGraphDemoView" />
+
+    <ShellContent
+        Title="Chart Demo"
+        ContentTemplate="{DataTemplate views:ChartDemoView}"
+        Route="ChartDemoView" />
+
+    <ShellContent
+        Title="Gauge Demo"
+        ContentTemplate="{DataTemplate views:GaugeDemoView}"
+        Route="GaugeDemoView" />
+
+</Shell>
